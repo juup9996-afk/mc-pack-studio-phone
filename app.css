@@ -931,3 +931,13 @@ html.phone input, html.phone select, html.phone textarea { font-size: 16px; } /*
   html.phone .map-preview { min-height: 280px; }
   html.phone .hint-box { margin: 6px 0; }
 }
+@media (max-width: 820px) {
+  /* cape / skin studio: list, preview and settings below each other */
+  html.phone .mob-grid { grid-template-columns: minmax(0, 1fr); flex: none; }
+  html.phone .mob-list, html.phone .mob-props { overflow: visible; max-height: none; }
+  html.phone .mob-center { min-height: 340px; }
+  html.phone .page, html.phone .mob-page { padding: 10px 12px; }
+}
+@media (max-width: 820px) {
+  html.phone .mob-center .preview3d, html.phone .mob-center > * { min-width: 0; overflow: hidden; }   /* the 3D canvas keeps its old width otherwise and never gets smaller */
+}
