@@ -850,6 +850,8 @@ h1, h2, h3 { text-transform: var(--h-tt); }
 @keyframes hubspin { to { transform: rotate(360deg); } }
 .hub-running { border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; background: var(--panel2, var(--panel)); display: flex; flex-direction: column; gap: 6px; }
 
+.tile-pconly { position: absolute; left: 4px; bottom: 4px; display: inline-flex; padding: 3px; border-radius: var(--r); background: rgba(0, 0, 0, 0.6); color: #fff; }
+
 /* ---------- phone app (only in the phone build; the PC program does not load this file) ---------- */
 html.phone, html.phone body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 /* the page itself never scrolls or drifts: only the content areas inside it do */
