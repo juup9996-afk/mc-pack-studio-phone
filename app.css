@@ -853,6 +853,7 @@ h1, h2, h3 { text-transform: var(--h-tt); }
 .tile-pconly { position: absolute; left: 4px; bottom: 4px; display: inline-flex; padding: 3px; border-radius: var(--r); background: rgba(0, 0, 0, 0.6); color: #fff; }
 .tile-sub .size-ok { color: var(--text); font-weight: 600; }
 .size-warn { color: var(--danger, #e57373); font-weight: 600; }
+.btn.spinning svg { animation: hubspin 0.9s linear infinite; }
 
 /* ---------- phone app (only in the phone build; the PC program does not load this file) ---------- */
 html.phone, html.phone body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
@@ -987,4 +988,9 @@ html.phone input, html.phone select, html.phone textarea { font-size: 16px; } /*
   html.phone .split { grid-template-columns: minmax(0, 1fr); flex: none; }
   html.phone .split .list-panel { overflow: visible; max-height: none; }
   html.phone .sound-row .btn { white-space: normal; height: auto; min-height: 36px; }
+}
+@media (max-width: 820px) {
+  /* the file size must not be cut off with the path: it comes first, the path last */
+  html.phone .editor-title .editor-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.phone .editor-title .editor-sub strong { font-size: 13px; }
 }
