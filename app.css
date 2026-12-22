@@ -843,6 +843,13 @@ h1, h2, h3 { text-transform: var(--h-tt); }
 .icon-btn.hub-dot { position: relative; }
 .icon-btn.hub-dot::after { content: ''; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--panel); }
 
+.hub-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--rp); border: 1px solid rgba(95, 191, 74, 0.35); background: var(--accent-soft); color: var(--text); font-size: calc(12px * var(--fs)); cursor: pointer; white-space: nowrap; max-width: 46vw; }
+.hub-chip span { overflow: hidden; text-overflow: ellipsis; }
+.hub-chip.limited { border-color: rgba(227, 179, 65, 0.45); background: rgba(227, 179, 65, 0.12); }
+.hub-chip .spin { animation: hubspin 1s linear infinite; }
+@keyframes hubspin { to { transform: rotate(360deg); } }
+.hub-running { border: 1px solid var(--border); border-radius: var(--r); padding: 10px 12px; background: var(--panel2, var(--panel)); display: flex; flex-direction: column; gap: 6px; }
+
 /* ---------- phone app (only in the phone build; the PC program does not load this file) ---------- */
 html.phone, html.phone body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 /* the page itself never scrolls or drifts: only the content areas inside it do */
