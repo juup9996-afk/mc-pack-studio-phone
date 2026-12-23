@@ -351,6 +351,8 @@ details summary { cursor: pointer; padding: 4px 0; display: flex; align-items: c
 .import-preview { min-height: 280px; border-radius: calc(var(--r) * 1.25); display: grid; place-items: center; overflow: hidden; }
 .import-preview canvas { max-width: 100%; max-height: 360px; }
 .import-opts { display: flex; flex-direction: column; gap: 4px; }
+.gif-placement { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; align-items: flex-start; }
+.gif-placement .slider { align-self: stretch; }
 .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
 .size-btn { padding: 10px; border-radius: var(--r); border: 1px solid var(--border2); background: var(--panel2); cursor: pointer; font-weight: 600; }
 .size-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
@@ -862,6 +864,12 @@ html.phone, html.phone body { position: fixed; inset: 0; width: 100%; height: 10
 html.phone body { -webkit-text-size-adjust: 100%; }
 html.phone button, html.phone .nav-item, html.phone .tile { touch-action: manipulation; }
 
+/* a touch screen has no hover, but iPhone Safari pretends: a tap on something whose hover shows more (the revert / pause buttons of a tile)
+   only "hovers" and needs a second tap to click. These stay hidden (the same things are in the editor). */
+html.phone .tile .tile-revert, html.phone .tile:not(.paused) .tile-pause { display: none; }
+html.phone .gprofile:hover .gprofile-pin { opacity: 0; }
+html.phone .gprofile-pin.on { opacity: 1; }
+
 /* safe areas (notch, home bar) when the app is on the home screen */
 html.phone body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 html.phone #root { height: 100%; }
@@ -883,7 +891,16 @@ html.phone input, html.phone select, html.phone textarea { font-size: 16px; } /*
   html.phone .start-list .search { width: 100%; }
 
   /* dialogs fill the screen width */
-  html.phone .modal { width: calc(100vw - 16px) !important; max-width: none; max-height: calc(100vh - 24px); }
+  /* the height of what is really visible (set by phone/main.jsx from the visual viewport): on iPhone `100vh` is taller than the visible
+     screen while the browser's bars are showing, which pushed the top and the bottom buttons of a dialog out of sight */
+  html.phone .modal { width: calc(100vw - 16px) !important; max-width: none; max-height: calc(var(--vvh, 100dvh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  /* the picture of an import dialog stays in view while the settings below it are scrolled (so a change can be watched) */
+  html.phone .import-grid { display: block; }
+  html.phone .import-grid > .import-preview { position: sticky; top: 0; z-index: 3; min-height: 0; max-height: calc(var(--vvh, 100dvh) * 0.3); margin-bottom: 10px; box-shadow: 0 -8px 0 0 var(--panel-m); }
+  html.phone .import-preview canvas, html.phone .import-preview img.video-preview, html.phone .import-preview video.video-preview { max-height: calc(var(--vvh, 100dvh) * 0.3); }
+  /* messages never sit on top of what you tap: they are at the top of the screen and let taps through */
+  html.phone .toasts { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; left: 8px; right: 8px; align-items: stretch; pointer-events: none; }
+  html.phone .toast { max-width: none; pointer-events: none; }
   html.phone .modal-body { padding: 4px 14px 14px; }
   html.phone .modal-foot { flex-wrap: wrap; padding: 10px 14px; }
   html.phone .modal-foot .btn { flex: 1 1 auto; }
